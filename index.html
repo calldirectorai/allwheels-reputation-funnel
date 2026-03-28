@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- SEO Meta Tags -->
+<title>All Wheels Tag &amp; Title Services Reputation Feedback Funnel</title>
+<meta name="description" content="Mobile-first private reputation feedback funnel for All Wheels Tag &amp; Title Services in the DC and Maryland area with emoji sentiment capture, private feedback form, and thank-you screen." />
+<meta property="og:title" content="All Wheels Tag &amp; Title Services Reputation Feedback Funnel" />
+<meta property="og:description" content="Mobile-first private reputation feedback funnel for All Wheels Tag &amp; Title Services in the DC and Maryland area with emoji sentiment capture, private feedback form, and thank-you screen." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="All Wheels Tag &amp; Title Services Reputation Feedback Funnel" />
+<meta name="twitter:description" content="Mobile-first private reputation feedback funnel for All Wheels Tag &amp; Title Services in the DC and Maryland area with emoji sentiment capture, private feedback form, and thank-you screen." />
+<!-- End SEO Meta Tags -->
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=2730');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='HpPv5f7';
+  var apiBase='https://paymegpt.com';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">Thank you for purchasing '+pName.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'.</p><button onclick="document.getElementById(\'payment-success-overlay\').remove();window.history.replaceState({},\'\',window.location.pathname);" style="padding:12px 32px;font-size:16px;font-weight:600;background:#16a34a;color:white;border:none;border-radius:8px;cursor:pointer;">Continue</button></div>';
+      document.body.appendChild(overlay);
+    }
+  });
+})();
+</script></head>
+<body class="bg-[#0B1F3A] text-white font-['DM_Sans']">
+<!-- ============================================================================ -->
+<!-- SCREEN 1: SENTIMENT                                                         -->
+<!-- Mobile padding: p-4 md:p-8 ensures no edge clipping                         -->
+<!-- ============================================================================ -->
+<main class="min-h-screen flex items-center justify-center p-4 md:p-8" data-section="sentiment">
+  <section id="screen1" class="w-full max-w-md mx-auto text-center space-y-5">
+    <div class="flex items-center justify-center gap-3" style="display:flex; justify-content:center; align-items:center;">
+      <img src="LOGO_PLACEHOLDER" alt="All Wheels Tag &amp; Title Services" style="height:90px;width:auto;display:block;margin:0 auto;" />
+    </div>
+    <h1 class="font-['Bebas_Neue'] text-5xl leading-none px-2">How Was Your Experience?</h1>
+    <div class="flex justify-between gap-2 pt-2">
+      <button class="emo text-4xl bg-white/10 rounded-2xl px-3 py-4 flex-1" data-score="5">😄</button>
+      <button class="emo text-4xl bg-white/10 rounded-2xl px-3 py-4 flex-1" data-score="4">🙂</button>
+      <button class="emo text-4xl bg-white/10 rounded-2xl px-3 py-4 flex-1" data-score="3">😐</button>
+      <button class="emo text-4xl bg-white/10 rounded-2xl px-3 py-4 flex-1" data-score="2">😕</button>
+      <button class="emo text-4xl bg-white/10 rounded-2xl px-3 py-4 flex-1" data-score="1">😞</button>
+    </div>
+    <p class="text-sm text-white/70">Your feedback helps us serve DC & Maryland better.</p>
+  </section>
+
+<!-- ============================================================================ -->
+<!-- SCREEN 2A: HAPPY                                                            -->
+<!-- ============================================================================ -->
+  <section id="screen2a" class="hidden w-full max-w-md mx-auto text-center space-y-5">
+    <div class="text-4xl">⭐⭐⭐⭐⭐</div>
+    <h2 class="font-['Bebas_Neue'] text-5xl leading-none">Awesome — Thank You!</h2>
+    <a class="block bg-[#C9952A] text-[#0B1F3A] font-bold rounded-2xl py-4 text-lg" href="https://search.google.com/local/writereview?placeid=ChIJ14dc9g3Nt4kRTwUJo-e0hds" target="_blank" rel="noopener">Leave Us a Google Review</a>
+    <button id="toPrivate" class="text-sm underline text-white/80">Not happy? Share private feedback instead.</button>
+  </section>
+
+<!-- ============================================================================ -->
+<!-- SCREEN 2B: PRIVATE FEEDBACK FORM                                            -->
+<!-- ============================================================================ -->
+  <section id="screen2b" class="hidden w-full max-w-md mx-auto bg-white text-[#0B1F3A] rounded-3xl p-4 md:p-6 space-y-4" data-section="feedback">
+    <div class="text-center">
+      <h2 class="font-['Bebas_Neue'] text-5xl leading-none">We Want to Make It Right</h2>
+      <p class="text-sm text-slate-600 mt-2">Your feedback goes directly to our manager — not online.</p>
+    </div>
+    <div class="flex gap-2 text-sm font-bold" id="ratingChips">
+      <button class="chip flex-1 rounded-xl border px-3 py-2" data-rating="Poor">😞 Poor</button>
+      <button class="chip flex-1 rounded-xl border px-3 py-2" data-rating="Fair">😕 Fair</button>
+      <button class="chip flex-1 rounded-xl border px-3 py-2" data-rating="Okay">😐 Okay</button>
+    </div>
+    <form id="fbForm" class="space-y-3">
+      <input id="issue" class="w-full border rounded-xl p-3" placeholder="What went wrong?" required>
+      <div id="e_issue" class="text-red-600 text-sm hidden"></div>
+      <input id="name" class="w-full border rounded-xl p-3" placeholder="Your Name" required>
+      <div id="e_name" class="text-red-600 text-sm hidden"></div>
+      <input id="phone" class="w-full border rounded-xl p-3" placeholder="Phone Number" inputmode="tel" required>
+      <div id="e_phone" class="text-red-600 text-sm hidden"></div>
+      <input id="email" class="w-full border rounded-xl p-3" placeholder="Email (optional)" type="email">
+      <select id="pref" class="w-full border rounded-xl p-3">
+        <option>Best Way to Reach You</option><option>Phone Call</option><option>Text Message</option><option>Email</option><option>No response needed</option>
+      </select>
+      <button class="w-full bg-[#C9952A] text-[#0B1F3A] font-bold rounded-2xl py-4 flex items-center justify-center gap-2">
+        <span id="spin" class="hidden h-5 w-5 border-2 border-[#0B1F3A]/30 border-t-[#0B1F3A] rounded-full animate-spin"></span>
+        <span>Send My Feedback</span>
+      </button>
+      <p class="text-xs text-slate-500 text-center">🔒 Private & confidential. Goes directly to our manager — never posted publicly.</p>
+    </form>
+  </section>
+
+<!-- ============================================================================ -->
+<!-- SCREEN 3: THANK YOU                                                         -->
+<!-- ============================================================================ -->
+  <section id="screen3" class="hidden w-full max-w-md mx-auto text-center space-y-4">
+    <div class="text-6xl">✅</div>
+    <h2 class="font-['Bebas_Neue'] text-5xl leading-none">Message Received!</h2>
+    <p class="text-white/85">Thank you — a team member will follow up shortly. We appreciate your business.</p>
+    <div class="inline-block bg-[#C9952A] text-[#0B1F3A] font-bold px-5 py-2 rounded-full">All Wheels</div>
+    <footer class="pt-6 text-xs text-white/50">Powered by CallDirector.agency</footer>
+  </section>
+</main>
+
+  <script src="script.js"></script>
+</body>
+</html>
